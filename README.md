@@ -1,16 +1,17 @@
 # 小零助手定制版更新
 
-这个仓库通过 GitHub Releases 分发小零助手定制版。已有定制版用户请先下载 1.0.5 覆盖安装，随后可在 App 内检查更新。
+1.0.6 开始使用多个更新镜像。客户端会验证更新清单的签名，并继续校验 APK 的 SHA-256 和签名。
 
-- [下载最新版本](https://github.com/nanamitk/leap-updates/releases/latest)
-- [客户端更新清单](https://github.com/nanamitk/leap-updates/releases/latest/download/latest.json)
+- [下载 1.0.6（镜像一）](https://gh-proxy.com/https://github.com/nanamitk/leap-updates/releases/download/v1.0.6/xiaoling-1.0.6.apk)
+- [下载 1.0.6（镜像二）](https://ghproxy.net/https://github.com/nanamitk/leap-updates/releases/download/v1.0.6/xiaoling-1.0.6.apk)
+- [GitHub 发行版](https://github.com/nanamitk/leap-updates/releases/latest)
 
 ## 发布新版
 
-1. 构建 APK，沿用定制版签名证书和包名 `top.dreamforge.leapmotor`，递增 Android `versionCode`。
-2. 使用签名后 APK 的 SHA-256 和实际字节数生成清单。将 `downloadUrl` 指向对应标签下的 APK 附件。
-3. 创建与版本对应的 Release 草稿，把 APK 和 `latest.json` 作为附件上传。
-4. 将 Release 作为正式最新版发布，再检查更新清单、下载链接和文件哈希。
+1. 构建 APK，沿用包名 `top.dreamforge.leapmotor` 和定制版签名证书，递增 Android `versionCode`。
+2. 用 [清单生成脚本](tools/New-UpdateManifest.ps1) 在本机对签名后 APK 生成更新清单。密钥留在发布设备上。
+3. 将 APK 上传到对应标签的 GitHub Release，然后把已签名的清单发布为 `main/latest.json`。1.0.5 使用 Release 中的普通 `latest.json`，可在过渡期间保留该附件。
+4. 验证至少两个镜像能读取新版清单，并完整下载 APK 核对文件大小和 SHA-256。CDN 的分支缓存可能延迟反映更新。
 
-更新清单使用 UTF-8 JSON。字段为 `platform`、`versionName`、`versionCode`、`downloadUrl`、`releaseNote`、`forceUpdate`、`sha256` 和 `fileSize`。普通版本的 `forceUpdate` 为 `false`。
+新版的清单格式是 UTF-8 JSON，其中 `payload` 是以 Base64 编码的版本元数据，`signature` 是对该元数据字节计算的 `SHA256withRSA` 签名。
 
