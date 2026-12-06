@@ -2,8 +2,8 @@
 
 1.0.6 开始使用多个更新镜像。客户端会验证更新清单的签名，并继续校验 APK 的 SHA-256 和签名。
 
-- [下载 1.0.6（镜像一）](https://gh-proxy.com/https://github.com/nanamitk/leap-updates/releases/download/v1.0.6/xiaoling-1.0.6.apk)
-- [下载 1.0.6（镜像二）](https://ghproxy.net/https://github.com/nanamitk/leap-updates/releases/download/v1.0.6/xiaoling-1.0.6.apk)
+- [下载 1.0.7（镜像一）](https://gh-proxy.org/https://github.com/nanamitk/leap-updates/releases/download/v1.0.7/xiaoling-1.0.7.apk)
+- [下载 1.0.7（镜像二）](https://ghproxy.net/https://github.com/nanamitk/leap-updates/releases/download/v1.0.7/xiaoling-1.0.7.apk)
 - [GitHub 发行版](https://github.com/nanamitk/leap-updates/releases/latest)
 
 ## 发布新版
